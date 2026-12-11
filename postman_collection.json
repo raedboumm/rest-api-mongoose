@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "REST API Mongoose - Users",
+    "description": "Run the requests in order: POST saves the new user's id for PUT and DELETE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Add a new user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('userId', pm.response.json()._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Amira\",\n  \"email\": \"amira@example.com\",\n  \"age\": 21\n}" },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "Get all users",
+      "request": { "method": "GET", "url": "{{baseUrl}}/users" }
+    },
+    {
+      "name": "Edit a user by id",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"age\": 22\n}" },
+        "url": "{{baseUrl}}/users/{{userId}}"
+      }
+    },
+    {
+      "name": "Delete a user by id",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/users/{{userId}}" }
+    }
+  ]
+}
